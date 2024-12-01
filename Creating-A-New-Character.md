@@ -41,5 +41,32 @@ First, pick a character you would like to make playable and then find the charac
 
      ![image](https://github.com/user-attachments/assets/52535b49-ce1b-45f2-ae13-3682d80e669e)
   5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Steiner (T-Pose) and then add a final section called `Kohel into Steiner` with Steiner's `Bone hierarchy` there as well. In the end it should look like below:
-  
-  ![BoneStructure](https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/blob/main/Images/BoneStructure.gif)
+
+<p align="center">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/BoneStructure.gif" alt="BoneStructure">
+</p>
+
+# Identifying Bones 
+  The next step is to now identify the bones. If you read carefully the paths of both Kohel and Steiner's bones, they seem to be going deeper into a path like how you do with folder structures. Now look at each of their bones in the screenshots you took before and you see they have a pattern.
+For Example 
+```
+  bone000
+  bone000/bone001
+  bone000/bone001/bone002
+  bone000/bone001/bone002/bone003
+  bone000/bone001/bone002/bone003/bone004
+  bone000/bone001/bone002/bone003/bone004/bone005
+```
+These lead up to Kohel's left arm. For Steiner 
+```
+bone000/bone010/bone021
+bone000/bone010/bone021/bone022
+bone000/bone010/bone021/bone022/bone023
+bone000/bone010/bone021/bone022/bone023/bone024
+bone000/bone010/bone021/bone022/bone023/bone024/bone025
+```
+He has more bones but ultimately it also leads to his left arm. We will talk more about extra bones later.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/b9b15b72-9aee-4259-8d91-e9b86993bc78">
+</p>
+
