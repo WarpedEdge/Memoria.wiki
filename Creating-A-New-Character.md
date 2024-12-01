@@ -1,5 +1,45 @@
+# Document Purpose
+  This document is meant to be the written portion of DV's video for creating a new character
+  
+  [FF9 Modding - How to create a new character (Memoria/HW)](https://www.youtube.com/watch?v=37wAcss63xQ)
+
+***
+
 # Pre-Requisites
-1. 
+1. [Allowing Model Exports](https://github.com/Albeoris/Memoria/wiki/Model-Viewer#exporting-animations)
+2. Folder Setup - These will be reffered to as `Main`, `Memoria`, & `Vanilla`. `Main` is where you have Memoria and your mods, while `Memoria` is just the base game with Memoria patched for Hades Workshop Usage. Download the Base game, nothing else and make these 3 folders, then patch two of them with Memoria.
+
+  ![image](https://github.com/user-attachments/assets/9699488e-77fc-432e-9007-a0a80bd97310)
+
+
+
+3. Enabling AllCharacterAvailable under [Hacks] in Memoria.ini
+
+***
 
 # Picking a Character
+First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Kohel` who will be imitating `Steiner`.
 
+  1. Launch `FF9_Launcher.exe` from `Main`
+  2. Select `Advanced` then `Model Viewer`
+    ![image](https://github.com/user-attachments/assets/508e1572-8a7d-4265-b2cb-ff62a2b54175)
+  3. Find your two models
+
+    Kohel
+    Category: ACTORS
+    Model#: 37
+    Model Name: GEO_SUB_F2_SSB
+    Animation#: (5509)
+    
+    Steiner
+    Category: ACTORS (MAIN)
+    Model#: 8
+    Model Name: GEO_MAIN_B0_007
+    Animation#: (286)
+
+  4. On Kohel's model Anim 1/24 (T-Pose), Press `B` to show the bones and zoom in/out to where you can see all the bones properly and take a screenshot for later use, then press `E` and your Text Editor should open providing you with the `Bone hierarchy` and the `ExportPath`
+
+     ![image](https://github.com/user-attachments/assets/52535b49-ce1b-45f2-ae13-3682d80e669e)
+  5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Steiner (T-Pose) and then add a final section called `Kohel into Steiner` with Steiner's `Bone hierarchy` there as well. In the end it should look like below:
+  
+  ![BoneStructure](https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/blob/main/Images/BoneStructure.gif)
