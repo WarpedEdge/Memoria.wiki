@@ -18,7 +18,7 @@
 ***
 
 # Picking a Character
-First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Kohel` who will be imitating `Steiner`.
+First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Kohel` who will be imitating `Marcus`.
 
   1. Launch `FF9_Launcher.exe` from `Main`
   2. Select `Advanced` then `Model Viewer`
@@ -27,52 +27,50 @@ First, pick a character you would like to make playable and then find the charac
 
     Kohel
     Category: ACTORS
-    Model#: 37
+    Model#: 37/43
     Model Name: GEO_SUB_F2_SSB
-    Animation#: (5509)
+    AnimationFolder: (5509)
     
-    Steiner
+    Marcus
     Category: ACTORS (MAIN)
-    Model#: 8
-    Model Name: GEO_MAIN_B0_007
-    Animation#: (286)
+    Model#: 15/83
+    Model Name: GEO_MAIN_B0_014
+    AnimationFolder: (45)
 
   4. On Kohel's model Anim 1/24 (T-Pose), Press `B` to show the bones and zoom in/out to where you can see all the bones properly and take a screenshot for later use, then press `E` and your Text Editor should open providing you with the `Bone hierarchy` and the `ExportPath`
 
      ![image](https://github.com/user-attachments/assets/52535b49-ce1b-45f2-ae13-3682d80e669e)
-  5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Steiner (T-Pose) and then add a final section called `Kohel into Steiner` with Steiner's `Bone hierarchy` there as well. In the end it should look like below:
+  5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Marcus (T-Pose) and then add a final section called `Kohel into Marcus` with Marcus' `Bone hierarchy` there as well. In the end it should look like below:
 
 <p align="center">
   <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/BoneStructure.gif" alt="BoneStructure">
 </p>
 
 # Identifying Bones 
-  The next step is to now identify the bones. If you read carefully the paths of both Kohel and Steiner's bones, they seem to be going deeper into a path like how you do with folder structures. Now look at each of their bones in the screenshots you took before and you see they have a pattern.
+  The next step is to now identify the bones. If you read carefully the paths of both Kohel and Marcus's bones, they seem to be going deeper into a path like how you do with folder structures. Now look at each of their bones in the screenshots you took before and you see they have a pattern.
 For Example 
 ```
-  bone000
-  bone000/bone001
-  bone000/bone001/bone002
-  bone000/bone001/bone002/bone003
-  bone000/bone001/bone002/bone003/bone004
-  bone000/bone001/bone002/bone003/bone004/bone005
+bone000/bone001/bone002
+bone000/bone001/bone002/bone003
+bone000/bone001/bone002/bone003/bone004
+bone000/bone001/bone002/bone003/bone004/bone005
 ```
-These lead up to Kohel's left arm. For Steiner 
+These lead up to Kohel's left arm. For Marcus
 ```
-bone000/bone010/bone021
-bone000/bone010/bone021/bone022
-bone000/bone010/bone021/bone022/bone023
-bone000/bone010/bone021/bone022/bone023/bone024
-bone000/bone010/bone021/bone022/bone023/bone024/bone025
+bone000/bone001/bone002
+bone000/bone001/bone002/bone003
+bone000/bone001/bone002/bone003/bone004
+bone000/bone001/bone002/bone003/bone004/bone005
+bone000/bone001/bone002/bone003/bone004/bone005/bone006
 ```
 He has more bones but ultimately it also leads to his left arm. We will talk more about extra bones later.
 <p align="center">
 <img src="https://github.com/user-attachments/assets/b9b15b72-9aee-4259-8d91-e9b86993bc78">
 </p>
 
-It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`.
+It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`, and now for Marcus it is his `Bandana` and `Sword` on his hip.
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Steiner_Labeled.gif" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Marcus_Labeled.gif" alt="BoneStructure">
 </p>
 
 What is next is to copy over the same paths of Kohel's bones into Steiner's. For example Kohel's bone path for his `Right Arm` needs to be pasted over the same path as Steiner's `Right Arm`, but since Steiner's `Right Arm` has 6 paths starting at `bone011` to the ending `bone016` compared to Kohel's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 2 lines from there, keeping the line breaks in there (This is very important).
