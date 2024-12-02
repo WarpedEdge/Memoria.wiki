@@ -70,3 +70,9 @@ He has more bones but ultimately it also leads to his left arm. We will talk mor
 <img src="https://github.com/user-attachments/assets/b9b15b72-9aee-4259-8d91-e9b86993bc78">
 </p>
 
+It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`.
+<p align="center">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Steiner_Labeled.gif" alt="BoneStructure">
+</p>
+
+What is next is to copy over the same paths of Kohel's bones into Steiner's. For example Kohel's bone path for his `Right Arm` needs to be pasted over the same path as Steiner's `Right Arm`, but since Steiner's `Right Arm` has 6 paths starting at `bone011` to the ending `bone016` compared to Kohel's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 2 lines from there, keeping the line breaks in there (This is very important).
