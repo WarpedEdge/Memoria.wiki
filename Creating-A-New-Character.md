@@ -73,4 +73,6 @@ It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Lef
   <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Marcus_Labeled.gif" alt="BoneStructure">
 </p>
 
-What is next is to copy over the same paths of Kohel's bones into Steiner's. For example Kohel's bone path for his `Right Arm` needs to be pasted over the same path as Steiner's `Right Arm`, but since Steiner's `Right Arm` has 6 paths starting at `bone011` to the ending `bone016` compared to Kohel's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 2 lines from there, keeping the line breaks in there (This is very important).
+What is next is to copy over the same paths of Kohel's bones into Marcus'. For example Kohel's bone path for his `Right Arm` needs to be pasted over the same path as Marcus' `Right Arm`, but since Marcus' `Right Arm` has 5 paths starting at `bone002` to the ending `bone006` compared to Kohel's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 1 lines from there, keeping the line breaks in there (This is very important).
+What you end up with is below. The reason why blank line breaks are needed are to follow the same path, but you are telling Kohel to not use that bone path. Deleting the line break will warp results.
+
