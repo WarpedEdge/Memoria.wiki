@@ -7,7 +7,7 @@
 
 # Pre-Requisites
 1. [Allowing Model Exports](https://github.com/Albeoris/Memoria/wiki/Model-Viewer#exporting-animations)
-2. Folder Setup - These will be reffered to as `Main`, `Memoria`, & `Vanilla`. `Main` is where you have Memoria and your mods, while `Memoria` is just the base game with Memoria patched for Hades Workshop Usage. Download the Base game, nothing else and make these 3 folders, then patch two of them with Memoria.
+2. Folder Setup - These will be referred to as `Main`, `Memoria`, & `Vanilla`. `Main` is where you have Memoria and your mods, while `Memoria` is just the base game with Memoria patched for Hades Workshop Usage. Download the Base game, nothing else and make these 3 folders, then patch two of them with Memoria.
 
   ![image](https://github.com/user-attachments/assets/9699488e-77fc-432e-9007-a0a80bd97310)
 
@@ -43,7 +43,7 @@ First, pick a character you would like to make playable and then find the charac
   5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Marcus (T-Pose) and then add a final section called `Kohel into Marcus` with Marcus' `Bone hierarchy` there as well. In the end it should look like below:
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/BoneStructure.gif" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Marcus_Labeled.gif" alt="BoneStructure">
 </p>
 
 # Identifying Bones 
@@ -65,7 +65,7 @@ bone000/bone001/bone002/bone003/bone004/bone005/bone006
 ```
 He has more bones but ultimately it also leads to his left arm. We will talk more about extra bones later.
 <p align="center">
-<img src="https://github.com/user-attachments/assets/b9b15b72-9aee-4259-8d91-e9b86993bc78">
+<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/KohelMarcusModel.png">
 </p>
 
 It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`, and now for Marcus it is his `Bandana` and `Sword` on his hip.
