@@ -40,6 +40,7 @@ First, pick a character you would like to make playable and then find the charac
   4. On Kohel's model Anim 1/24 (T-Pose), Press `B` to show the bones and zoom in/out to where you can see all the bones properly and take a screenshot for later use, then press `E` and your Text Editor should open providing you with the `Bone hierarchy` and the `ExportPath`
 
      ![image](https://github.com/user-attachments/assets/52535b49-ce1b-45f2-ae13-3682d80e669e)
+
   5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Marcus (T-Pose) and then add a final section called `Kohel into Marcus` with Marcus' `Bone hierarchy` there as well. In the end it should look like below:
 
 <p align="center">
@@ -64,15 +65,25 @@ bone000/bone001/bone002/bone003/bone004/bone005
 bone000/bone001/bone002/bone003/bone004/bone005/bone006
 ```
 He has more bones but ultimately it also leads to his left arm. We will talk more about extra bones later.
+
 <p align="center">
 <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/KohelMarcusModel.png">
 </p>
 
 It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`, and now for Marcus it is his `Bandana` and `Sword` on his hip.
+
 <p align="center">
   <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Marcus_Labeled.gif" alt="BoneStructure">
 </p>
 
 What is next is to copy over the same paths of Kohel's bones into Marcus'. For example Kohel's bone path for his `Right Arm` needs to be pasted over the same path as Marcus' `Right Arm`, but since Marcus' `Right Arm` has 5 paths starting at `bone002` to the ending `bone006` compared to Kohel's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 1 lines from there, keeping the line breaks in there (This is very important).
 What you end up with is below. The reason why blank line breaks are needed are to follow the same path, but you are telling Kohel to not use that bone path. Deleting the line break will warp results.
+
+<p align="center">
+<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_MarcusTXT_Before_After.png">
+</p>
+
+***
+# Exporting the Animation
+
 
