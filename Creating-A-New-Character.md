@@ -7,7 +7,8 @@
 
 # Pre-Requisites
 1. [Allowing Model Exports](https://github.com/Albeoris/Memoria/wiki/Model-Viewer#exporting-animations)
-2. Folder Setup - These will be referred to as `Main`, `Memoria`, & `Vanilla`. `Main` is where you have Memoria and your mods, while `Memoria` is just the base game with Memoria patched for Hades Workshop Usage. Download the Base game, nothing else and make these 3 folders, then patch two of them with Memoria.
+2. Hades Workshop installed
+3. Folder Setup - These will be referred to as `Main`, `Memoria`, & `Vanilla`. `Main` is where you have Memoria and your mods, while `Memoria` is just the base game with Memoria patched for Hades Workshop Usage. Download the Base game, nothing else and make these 3 folders, then patch two of them with Memoria.
 
   ![image](https://github.com/user-attachments/assets/9699488e-77fc-432e-9007-a0a80bd97310)
 
