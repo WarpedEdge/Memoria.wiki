@@ -3,44 +3,100 @@
   
   [FF9 Modding - How to create a new character (Memoria/HW)](https://www.youtube.com/watch?v=37wAcss63xQ)
 
+### Quick Note: This guide walks through creating a character and playing Vanilla. If you want to make your character compatible with other mods that add character's you will need to work with other modders.
+
 ***
 
 # Pre-Requisites
 1. [Allowing Model Exports](https://github.com/Albeoris/Memoria/wiki/Model-Viewer#exporting-animations)
-2. Hades Workshop installed
-3. Folder Setup - These will be referred to as `Main`, `Memoria`, & `Vanilla`. `Main` is where you have Memoria and your mods, while `Memoria` is just the base game with Memoria patched for Hades Workshop Usage. Download the Base game, nothing else and make these 3 folders, then patch two of them with Memoria.
-
-  ![image](https://github.com/user-attachments/assets/9699488e-77fc-432e-9007-a0a80bd97310)
-
-
-
-3. Enabling AllCharacterAvailable under [Hacks] in Memoria.ini
+2. Enabling AllCharacterAvailable under [Hacks] in Memoria.ini
 
 ***
 # Creating the folder structure
-  Please follow [Creating and publishing a mod](https://github.com/Albeoris/Memoria/wiki/Creating-and-publishing-a-mod) down to the description. You do not have to publish your mod, but at least make the structure it requires to be read from Memoria. For now create the following structure inside of your `Main` FFIX folder:
+  Please follow [Creating and publishing a mod](https://github.com/Albeoris/Memoria/wiki/Creating-and-publishing-a-mod) down to the description. You do not have to publish your mod but at least make the structure it requires to be read from Memoria. For now, create the following structure inside of your FFIX folder:
 ```
-KohelPlayableCharacter/
+MyMod/
 ├── DictionaryPatch.txt
 ├── ModDescription.xml
 
 ```
+# Creating the Character in Hades Workshop
+First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Haagen` who will be imitating `Blank`. Launch HadesWorkshop and go to the `Party` -> `Stats` section
 
-# Picking a Character
-First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Kohel` who will be imitating `Marcus`.
+<p align="center">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image1.png" alt="PartyStat">
+</p>
 
-  1. Launch `FF9_Launcher.exe` from `Main`
+Make note the last ID is for `Beatrix` which is `11`. `Right Click` on `Blank` and select `Add`. `Base` refers to what base model you want to copy, and the ID is for how the character will be recognized which here is `12`. You can change the `Default Name` if you would like, but it will be later defined in the `DictionaryPatch.txt`. Set some commands and initial equipment for the character to use, and make sure to add those items also to the `Equipments` section so the character can actually use them.
+
+## Advanced Parameters
+Select the `Change Advanced Parameters` and you will see the setup Blank has, has been copied over to this new section. For now change the `Model` and `Trance Model` to `Pluto KnightA` which is `Haagen` then hit okay, then relaunch the `Change Advanced Parameters`. You will see the `Battle Animations` on the right is empty. In the image below there are several fields we have to adjust.
+
+<p align="center">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image2.png" alt="ChangeAdvancedParameters">
+</p>
+
+`Name Keyword:` `HAGN`  <--- This can be whatever you want it to
+
+`Avatar Sprite:` `face13` <--- Best to choose the latest (12 is used by beatrix) or any higher number
+
+`No Trance:` `🔲` or `✅` <--- Up to you
+
+`Trance Color:` `255` `160` `128` <--- Uses RGB that you can make from https://encycolorpedia.com/ Color Space Conversions section
+
+`Attack Sounds:` `902` `63` <--- Replicates the sound for when Blank hits the target
+
+`Weapon Bone:` `14` <--- Where the weapon will be equipped to (later in Model Viewer section)
+
+`Status Icons:` 5 sets of `3` <--- Uses the face bone for where the status will overlay
+
+`Battle Animations:` `____` <--- Set these to random animations the model should have, just make sure every slot is filled or the game will crash/soft lock
+
+Once set, hit okay go to `File` -> `Save Mod` and save it on your desktop for example as `MyMod_v1`. Every time we go back and save this mod again append a letter to it like `a`, then `b`, etc. until the finished product (helps so if it corrupts you just open the last prev working one).
+
+Next save again as a `Steam Mod`, browse to `MyMod` in the FFIX folder and keep the options `Spreadsheets (Memoria)` and `Raw Assets`. If you happen to get an error about `ItemEquipPatch.txt`, in HWS go to Inventory and change for example `Hammer` description to remove the period and re-add it, then try saving again.
+
+Your `MyMod` should now look like this
+
+```
+MyMod
+├── FF9_Data
+├── StreamingAssets
+├── DictionaryPatch.txt
+└── ModDescription.xml
+```
+
+# Face Atlas
+
+Next is to create the Atlas directory where we will need to grab the `Face Atlas` file and `Face Atlas.tpsheet`
+
+```
+MyMod
+├── FF9_Data
+│   └── embeddedasset
+│       └── UI
+│           └── Atlas
+│               ├── Face Atlas
+│               └── Face Atlas.tpsheet
+├── StreamingAssets
+├── DictionaryPatch.txt
+└── ModDescription.xml
+```
+
+# Model Viewer
+
+  1. Launch `FF9_Launcher.exe`
   2. Select `Advanced` then `Model Viewer`
     ![image](https://github.com/user-attachments/assets/508e1572-8a7d-4265-b2cb-ff62a2b54175)
   3. Find your two models
 
-    Kohel
+    Haagen (Pluto Knight)
     Category: ACTORS
-    Model#: 37/43
+    Model#: 25/43
     Model Name: GEO_SUB_F2_SSB
-    AnimationFolder: (5509)
+    AnimationFolder: (5488)
     
-    Marcus
+    Blank
     Category: ACTORS (MAIN)
     Model#: 15/83
     Model Name: GEO_MAIN_B0_014
