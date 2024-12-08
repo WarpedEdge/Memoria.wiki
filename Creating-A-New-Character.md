@@ -3,15 +3,12 @@
   
   [FF9 Modding - How to create a new character (Memoria/HW)](https://www.youtube.com/watch?v=37wAcss63xQ)
 
-### Quick Note: This guide walks through creating a character and playing Vanilla. If you want to make your character compatible with other mods that add character's you will need to work with other modders.
-
-***
+### Note: This guide walks through creating a character and playing Vanilla. If you want to make your character compatible with other mods that add character's you will need to work with other modders.
 
 # Pre-Requisites
 1. [Allowing Model Exports](https://github.com/Albeoris/Memoria/wiki/Model-Viewer#exporting-animations)
 2. Enabling AllCharacterAvailable under [Hacks] in Memoria.ini
 
-***
 # Creating the folder structure
   Please follow [Creating and publishing a mod](https://github.com/Albeoris/Memoria/wiki/Creating-and-publishing-a-mod) down to the description. You do not have to publish your mod but at least make the structure it requires to be read from Memoria. For now, create the following structure inside of your FFIX folder:
 ```
@@ -20,7 +17,9 @@ MyMod/
 ├── ModDescription.xml
 
 ```
-# Creating the Character in Hades Workshop
+# Creating a Character
+
+## Hades Workshop Part 1
 First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Haagen` who will be imitating `Blank`. Launch HadesWorkshop and go to the `Party` -> `Stats` section
 
 <p align="center">
@@ -66,9 +65,11 @@ MyMod
 └── ModDescription.xml
 ```
 
-# Face Atlas
+## Face Atlas
 
-Next is to create the Atlas directory where we will need to grab the `Face Atlas` file and `Face Atlas.tpsheet`
+Next is to create the Atlas directory where we will need to grab the `Face Atlas` file and `Face Atlas.tpsheet` (Easy one to grab is from the `PlayableCharacterPack` mod).
+
+Portrait size is `132x190` (For this put the Picture over the first one) and in the tpsheet if using the PCP mod it already will be set to `face13`.
 
 ```
 MyMod
@@ -82,6 +83,19 @@ MyMod
 ├── DictionaryPatch.txt
 └── ModDescription.xml
 ```
+
+## Dictionary Patch Part 1
+In your `DictionaryPatch.txt` add the following lines and save it.
+```
+CharacterDefaultName 12 US Haagen
+CharacterDefaultName 12 UK Haagen
+CharacterDefaultName 12 JP Haagen
+CharacterDefaultName 12 GR Haagen
+CharacterDefaultName 12 FR Haagen
+CharacterDefaultName 12 IT Haagen
+CharacterDefaultName 12 ES Haagen
+```
+Enable your mod and when you load into your save and either go into `Form Party` in the menu or hit `Alt + F2` you should see the character appear.
 
 # Model Viewer
 
@@ -98,24 +112,24 @@ MyMod
     
     Blank
     Category: ACTORS (MAIN)
-    Model#: 15/83
-    Model Name: GEO_MAIN_B0_014
-    AnimationFolder: (45)
+    Model#: 16/83
+    Model Name: GEO_MAIN_B0_015
+    AnimationFolder: (42)
 
-  4. On Kohel's model Anim 1/24 (T-Pose), Press `B` to show the bones and zoom in/out to where you can see all the bones properly and take a screenshot for later use, then press `E` and your Text Editor should open providing you with the `Bone hierarchy` and the `ExportPath`
+  4. On Haagen's model Anim 1/24 (T-Pose), Press `B` to show the bones and zoom in/out to where you can see all the bones properly and take a screenshot for later use, then press `E` and your Text Editor should open providing you with the `Bone hierarchy` and the `ExportPath`
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Marcus_Bone_Hierarchy_Example.png" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image2.png" alt="BoneStructure">
 </p>
 
-  5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Marcus (T-Pose) and then add a final section called `Kohel into Marcus` with Marcus' `Bone hierarchy` there as well. In the end it should look like below:
+  5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Blank (T-Pose) and then add a final section called `Haagen into Blank` with `Blank's` `Bone hierarchy` there as well. In the end it should look like below:
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Marcus.gif" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image3.gif" alt="BoneStructure">
 </p>
 
 # Identifying Bones 
-  The next step is to now identify the bones. If you read carefully the paths of both Kohel and Marcus's bones, they seem to be going deeper into a path like how you do with folder structures. Now look at each of their bones in the screenshots you took before and you see they have a pattern.
+  The next step is to now identify the bones. If you read carefully the paths of both Haagen and Blank's bones, they seem to be going deeper into a path like how you do with folder structures. Now look at each of their bones in the screenshots you took before and you see they have a pattern.
 For Example 
 ```
 bone000/bone001/bone002
@@ -123,31 +137,31 @@ bone000/bone001/bone002/bone003
 bone000/bone001/bone002/bone003/bone004
 bone000/bone001/bone002/bone003/bone004/bone005
 ```
-These lead up to Kohel's left arm. For Marcus
+These lead up to Haagen's left arm. For Blank
 ```
-bone000/bone001/bone002
-bone000/bone001/bone002/bone003
-bone000/bone001/bone002/bone003/bone004
-bone000/bone001/bone002/bone003/bone004/bone005
-bone000/bone001/bone002/bone003/bone004/bone005/bone006
+bone000/bone001/bone005
+bone000/bone001/bone005/bone006
+bone000/bone001/bone005/bone006/bone007
+bone000/bone001/bone005/bone006/bone007/bone008 
+bone000/bone001/bone005/bone006/bone007/bone008/bone009 
 ```
 He has more bones but ultimately it also leads to his left arm. We will talk more about extra bones later.
 
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/KohelMarcusModel.png">
+<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image4.png">
 </p>
 
-It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`, and now for Marcus it is his `Bandana` and `Sword` on his hip.
+It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like weapon bones, Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`. for Blank and a lot of main cast characters, he also has weapon bones `bone009` & `bone014`. Example below of Labeling the bones.
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Marcus_Labeled.gif" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image5.png" alt="BoneStructure">
 </p>
 
-What is next is to copy over the same paths of Kohel's bones into Marcus'. For example Kohel's bone path for his `Right Arm` needs to be pasted over the same path as Marcus' `Right Arm`, but since Marcus' `Right Arm` has 5 paths starting at `bone002` to the ending `bone006` compared to Kohel's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 1 lines from there, keeping the line breaks in there (This is very important).
-What you end up with is below. The reason why blank line breaks are needed are to follow the same path, but you are telling Kohel to not use that bone path. Deleting the line break will warp results.
+What is next is to copy over the same paths of Haagen's bones into Blank'. For example Haagen's bone path for his `Right Arm` needs to be pasted over the same path as Blank' `Right Arm`, but since Blank' `Right Arm` has 5 paths starting at `bone002` to the ending `bone006` compared to Haagen's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 1 lines from there, keeping the line breaks in there (This is very important).
+What you end up with is below. The reason why blank line breaks are needed are to follow the same path, but you are telling Haagen to not use that bone path. Deleting the line break will warp results.
 
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_MarcusTXT_Before_After.png">
+<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Haagen_Into_BlankTXT_Before_After.png">
 </p>
 
 ***
@@ -155,7 +169,7 @@ What you end up with is below. The reason why blank line breaks are needed are t
 
 Before continuing, lets do some prep work. Create some further paths, but for the `Face Atlas` and the `Face Atlas.tpsheet` You can grab a template from the `PlayableCharacterPack` mod and we will overwrite those later
 ```
-KohelPlayableCharacter/
+HaagenPlayableCharacter/
 ├── FF9_Data/
 │   ├── embeddedasset/
 │   │   ├── UI/
@@ -220,11 +234,11 @@ CharacterDefaultName {ID} ES {Name}
 ```
 This order of Animation follows `Hades Workshop's` order to avoid confusion (this will be shown later on). Let's start with one animation and confirm everything works, the `3DModelAnimation {Anim#} {ModelName}_BTL_IDLE` which is stance the character will have in battle.
 
-Relaunch Model Viewer and go to `Marcus` model again and find his idle battle stance you would see in game which is `ANH_MAIN_B0_014_000` and Press `E` which should open your text editor with his `bone hierarchy` like we did earlier, except this time we want to take our new bone pattern that we did earlier and paste it over his bones and also change the Export path to our new location. Be sure to change the animation to a different number to make it unique and not cause crashes for copying the name that Marcus actually uses. What I do is if the animation is 4 numbers long like this one `5544`, I append a # to it and make it something like `12056`. If it was 5 digits long like `15544` then I would change the first number to something else like `22056`.
+Relaunch Model Viewer and go to `Blank` model again and find his idle battle stance you would see in game which is `ANH_MAIN_B0_014_000` and Press `E` which should open your text editor with his `bone hierarchy` like we did earlier, except this time we want to take our new bone pattern that we did earlier and paste it over his bones and also change the Export path to our new location. Be sure to change the animation to a different number to make it unique and not cause crashes for copying the name that Blank actually uses. What I do is if the animation is 4 numbers long like this one `5544`, I append a # to it and make it something like `12056`. If it was 5 digits long like `15544` then I would change the first number to something else like `22056`.
 
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Kohel_Into_Marcus_BTL_IDLE.png">
+<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Haagen_Into_Blank_BTL_IDLE.png">
 </p>
 
-Save the file, then go back to the model viewer and press `E` again and it should save the animation file to the location `KohelPlayableCharacter\StreamingAssets\Assets\Resources\Animations\5509\25544.anim`. You then open your `DictionaryPatch.txt` file and adjust 
+Save the file, then go back to the model viewer and press `E` again and it should save the animation file to the location `HaagenPlayableCharacter\StreamingAssets\Assets\Resources\Animations\5509\25544.anim`. You then open your `DictionaryPatch.txt` file and adjust 
 `3DModelAnimation {Anim#} {ModelName}_BTL_IDLE` to `3DModelAnimation 25544 ANH_SUB_F2_SSB_BTL_IDLE` and save 
