@@ -125,7 +125,7 @@ Enable your mod and when you load into your save and either go into `Form Party`
   5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Blank (T-Pose) and then add a final section called `Haagen into Blank` with `Blank's` `Bone hierarchy` there as well. In the end it should look like below:
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image3.gif" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image3.png" alt="BoneStructure">
 </p>
 
 # Identifying Bones 
@@ -151,7 +151,7 @@ He has more bones but ultimately it also leads to his left arm. We will talk mor
 <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image4.png">
 </p>
 
-It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like weapon bones, Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`. for Blank and a lot of main cast characters, he also has weapon bones `bone009` & `bone014`. Example below of Labeling the bones.
+It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like weapon bones, Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`. for Blank and a lot of main cast characters, he also has weapon bones `bone009` & `bone014` and a head bone `bone004`. Example below of Labeling the bones.
 
 <p align="center">
   <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image5.png" alt="BoneStructure">
@@ -161,15 +161,14 @@ What is next is to copy over the same paths of Haagen's bones into Blank'. For e
 What you end up with is below. The reason why blank line breaks are needed are to follow the same path, but you are telling Haagen to not use that bone path. Deleting the line break will warp results.
 
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Haagen_Into_BlankTXT_Before_After.png">
+<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Image6.png">
 </p>
 
-***
-# Exporting the Animation & Configuring the DictionaryPatch
 
-Before continuing, lets do some prep work. Create some further paths, but for the `Face Atlas` and the `Face Atlas.tpsheet` You can grab a template from the `PlayableCharacterPack` mod and we will overwrite those later
+## Exporting the Animation & Configuring the DictionaryPatch  <--- WIP
+
 ```
-HaagenPlayableCharacter/
+MyMod/
 ├── FF9_Data/
 │   ├── embeddedasset/
 │   │   ├── UI/
