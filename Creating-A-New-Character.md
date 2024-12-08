@@ -97,13 +97,13 @@ CharacterDefaultName 12 ES Haagen
 ```
 Enable your mod and when you load into your save and either go into `Form Party` in the menu or hit `Alt + F2` you should see the character appear.
 
-# Model Viewer
+## Model Viewer Part 1
 
   1. Launch `FF9_Launcher.exe`
   2. Select `Advanced` then `Model Viewer`
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image2.png" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image3.png" alt="BoneStructure">
 </p>
 
   3. Find your two models
@@ -111,7 +111,7 @@ Enable your mod and when you load into your save and either go into `Form Party`
     Haagen (Pluto Knight)
     Category: ACTORS
     Model#: 25/43
-    Model Name: GEO_SUB_F2_SSB
+    Model Name: GEO_SUB_F0_SSB
     AnimationFolder: (5488)
     
     Blank
@@ -132,7 +132,7 @@ Enable your mod and when you load into your save and either go into `Form Party`
   <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image3.png" alt="BoneStructure">
 </p>
 
-# Identifying Bones 
+## Identifying Bones 
   The next step is to now identify the bones. If you read carefully the paths of both Haagen and Blank's bones, they seem to be going deeper into a path like how you do with folder structures. Now look at each of their bones in the screenshots you took before and you see they have a pattern.
 For Example 
 ```
@@ -170,6 +170,7 @@ What you end up with is below. The reason why blank line breaks are needed are t
 
 
 ## Exporting the Animation & Configuring the DictionaryPatch  <--- WIP
+Create the folder structure below using the Animation folder specified earlier
 
 ```
 MyMod/
@@ -183,12 +184,12 @@ MyMod/
 │   ├── Assets/
 │   │   ├── Resources/
 │   │   │   ├── Animations/
-│   │   │   │   └── 5509/
+│   │   │   │   └── 5488/
 ├── DictionaryPatch.txt
 ├── ModDescription.xml
 
 ```
-For the `DictionaryPatch.txt` We will be using this template
+For the `DictionaryPatch.txt` We will be using the template below. 
 ```
 CharacterDefaultName {ID} US {Name}
 CharacterDefaultName {ID} UK {Name}
@@ -231,17 +232,23 @@ CharacterDefaultName {ID} ES {Name}
 3DModelAnimation {Anim#} {ModelName}_BTL_FLEE
 3DModelAnimation {Anim#} {ModelName}_BTL_VICTORY
 3DModelAnimation {Anim#} {ModelName}_BTL_VICTORYLOOP
-3DModelAnimation {Anim#} {ModelName}_BTL_SPECIAL_CAST1  // Not really used, can be dummy animation from model
-3DModelAnimation {Anim#} {ModelName}_BTL_SPECIAL_CAST2 // Not really used, can be dummy animation from model
-3DModelAnimation {Anim#} {ModelName}_BTL_SPECIAL_CAST3 // Not really used, can be dummy animation from model
+3DModelAnimation {Anim#} {ModelName}_BTL_SPECIAL_CAST
 ```
-This order of Animation follows `Hades Workshop's` order to avoid confusion (this will be shown later on). Let's start with one animation and confirm everything works, the `3DModelAnimation {Anim#} {ModelName}_BTL_IDLE` which is stance the character will have in battle.
+This order of Animation follows `Hades Workshop's` order to avoid confusion (seen earlier). Let's start with one animation and confirm everything works, the `3DModelAnimation {Anim#} {ModelName}_BTL_IDLE` which is stance the character will have in battle.
 
-Relaunch Model Viewer and go to `Blank` model again and find his idle battle stance you would see in game which is `ANH_MAIN_B0_014_000` and Press `E` which should open your text editor with his `bone hierarchy` like we did earlier, except this time we want to take our new bone pattern that we did earlier and paste it over his bones and also change the Export path to our new location. Be sure to change the animation to a different number to make it unique and not cause crashes for copying the name that Blank actually uses. What I do is if the animation is 4 numbers long like this one `5544`, I append a # to it and make it something like `12056`. If it was 5 digits long like `15544` then I would change the first number to something else like `22056`.
+Relaunch Model Viewer and go to `Blank` model again and find his idle battle stance you would see in game which is `ANH_MAIN_B0_015_000` and Press `E` which should open your text editor with his `bone hierarchy` like we did earlier, except this time we want to take our new bone pattern that we did earlier and paste it over his bones and also change the Export path to our new location. Be sure to change the animation to a different number to make it unique and not cause crashes for copying the name that Blank actually uses. An example to do is if the animation is 4 numbers long like this one `5466`, I append a # to it and make it something like `25466`. If it was 5 digits long like `15466` then I would change the first number to something else like `35466`.
 
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Images/Haagen_Into_Blank_BTL_IDLE.png">
+<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image8.png">
 </p>
 
-Save the file, then go back to the model viewer and press `E` again and it should save the animation file to the location `HaagenPlayableCharacter\StreamingAssets\Assets\Resources\Animations\5509\25544.anim`. You then open your `DictionaryPatch.txt` file and adjust 
-`3DModelAnimation {Anim#} {ModelName}_BTL_IDLE` to `3DModelAnimation 25544 ANH_SUB_F2_SSB_BTL_IDLE` and save 
+Save the file, then go back to the model viewer and press `E` again and it should save the animation file to the location `MyMod\StreamingAssets\Assets\Resources\Animations\5488\25466.anim`. You then open your `DictionaryPatch.txt` file and adjust 
+`3DModelAnimation {Anim#} {ModelName}_BTL_IDLE` to `3DModelAnimation 25466 ANH_SUB_F0_SSB_BTL_IDLE` and save.
+
+## Hades Workshop Part 2
+Re-open your mod in HWS and go to Haagen's `Change Advanced Parameters`. Add the `ANH_SUB_F0_SSB_BTL_IDLE` into the field where `Stand` is and hit `Ok`. Save as a "Steam Mod" again and confirm in battle that your character is now copying Blank's animation. Now repeat those steps for each animation. Don't forget to also change the weapon bone to the correct position `Bone011` and adjust the `Status Icons` from `3` to `7` (Haagen's face). All that is left is to now set the weapon to the proper location
+
+## Model Viewer Part 2
+Due to the `3DModelAnimation` added in the `DictionaryPatch.txt`, you should see the new animations appear for Haagen. Refer to the [Model Viewer](https://github.com/Albeoris/Memoria/wiki/Model-Viewer) Wiki for keyboard shortcuts. When getting the weapon to the proper placement, on your NUMPAD (Not the top row keys), press `5` and inside your memoria.log should appear the weapon position which looks something like this
+
+`29.11.2024 08:34:57 |M| [WEAPON] GEO_WEP_B1_027.offset = (-10.200000000, -10.600000000, 31.000000000, 285.076600000, 113.683500000, 244.101400000)`
