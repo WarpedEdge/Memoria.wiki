@@ -125,7 +125,7 @@ Enable your mod and when you load into your save and either go into `Form Party`
   5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Blank (T-Pose) and then add a final section called `Haagen into Blank` with `Blank's` `Bone hierarchy` there as well. In the end it should look like below:
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image3.png" alt="BoneStructure">
+  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image5.png" alt="BoneStructure">
 </p>
 
 ## Identifying Bones 
