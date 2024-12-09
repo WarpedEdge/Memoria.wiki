@@ -1,13 +1,9 @@
-# Document Purpose
-  This document is meant to be the written portion of DV's video for creating a new character
-  
-  [FF9 Modding - How to create a new character (Memoria/HW)](https://www.youtube.com/watch?v=37wAcss63xQ)
-
 ### Note: This guide walks through creating a character and playing Vanilla. If you want to make your character compatible with other mods that add character's you will need to work with other modders.
 
 # Pre-Requisites
 1. [Allowing Model Exports](https://github.com/Albeoris/Memoria/wiki/Model-Viewer#exporting-animations)
 2. Enabling AllCharacterAvailable under [Hacks] in Memoria.ini
+3. Numpad (For Model Viewer)
 
 # Creating the folder structure
   Please follow [Creating and publishing a mod](https://github.com/Albeoris/Memoria/wiki/Creating-and-publishing-a-mod) down to the description. You do not have to publish your mod but at least make the structure it requires to be read from Memoria. For now, create the following structure inside of your FFIX folder:
@@ -35,21 +31,21 @@ Select the `Change Advanced Parameters` and you will see the setup Blank has, ha
   <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image2.png" alt="ChangeAdvancedParameters">
 </p>
 
-`Name Keyword:` `HAGN`  <--- This can be whatever you want it to
+**Name Keyword:** `HAGN`  <--- This can be whatever you want it to
 
-`Avatar Sprite:` `face13` <--- Best to choose the latest (12 is used by beatrix) or any higher number
+**Avatar Sprite:** `face13` <--- Best to choose the latest (12 is used by beatrix) or any higher number
 
-`No Trance:` `🔲` or `✅` <--- Up to you
+**No Trance:** `🔲` or `✅` <--- Up to you
 
-`Trance Color:` `255` `160` `128` <--- Uses RGB that you can make from https://encycolorpedia.com/ Color Space Conversions section
+**Trance Color:** `255` `160` `128` <--- Uses RGB that you can make from https://encycolorpedia.com/ Color Space Conversions section
 
-`Attack Sounds:` `902` `63` <--- Replicates the sound for when Blank hits the target
+**Attack Sounds:** `902` `63` <--- Replicates the sound for when Blank hits the target
 
-`Weapon Bone:` `14` <--- Where the weapon will be equipped to (later in Model Viewer section)
+**Weapon Bone:** `14` <--- Where the weapon will be equipped to (later in Model Viewer section)
 
-`Status Icons:` 5 sets of `3` <--- Uses the face bone for where the status will overlay
+**Status Icons:** 5 sets of `3` <--- Uses the face bone for where the status will overlay
 
-`Battle Animations:` `____` <--- Set these to random animations the model should have, just make sure every slot is filled or the game will crash/soft lock
+**Battle Animations:** `____` <--- Set these to random animations the model should have, just make sure every slot is filled or the game will crash/soft lock
 
 Once set, hit okay go to `File` -> `Save Mod` and save it on your desktop for example as `MyMod_v1`. Every time we go back and save this mod again append a letter to it like `a`, then `b`, etc. until the finished product (helps so if it corrupts you just open the last prev working one).
 
@@ -249,6 +245,45 @@ Save the file, then go back to the model viewer and press `E` again and it shoul
 Re-open your mod in HWS and go to Haagen's `Change Advanced Parameters`. Add the `ANH_SUB_F0_SSB_BTL_IDLE` into the field where `Stand` is and hit `Ok`. Save as a "Steam Mod" again and confirm in battle that your character is now copying Blank's animation. Now repeat those steps for each animation. Don't forget to also change the weapon bone to the correct position `Bone011` and adjust the `Status Icons` from `3` to `7` (Haagen's face). All that is left is to now set the weapon to the proper location
 
 ## Model Viewer Part 2
-Due to the `3DModelAnimation` added in the `DictionaryPatch.txt`, you should see the new animations appear for Haagen. Refer to the [Model Viewer](https://github.com/Albeoris/Memoria/wiki/Model-Viewer) Wiki for keyboard shortcuts. When getting the weapon to the proper placement, on your NUMPAD (Not the top row keys), press `5` and inside your memoria.log should appear the weapon position which looks something like this
+Due to the `3DModelAnimation` added in the `DictionaryPatch.txt`, you should see the new animations appear for Haagen. Refer to the [Model Viewer](https://github.com/Albeoris/Memoria/wiki/Model-Viewer) Wiki for keyboard shortcuts. When getting the weapon to the proper placement, on your NUMPAD (Not the top row keys), press `5` and inside your memoria.log should appear the weapon position which looks something like this:
 
 `29.11.2024 08:34:57 |M| [WEAPON] GEO_WEP_B1_027.offset = (-10.200000000, -10.600000000, 31.000000000, 285.076600000, 113.683500000, 244.101400000)`
+
+**Position:** `-10.200000000, -10.600000000, 31.000000000`
+
+**Rotation:** `285.076600000, 113.683500000, 244.101400000`
+
+We need to set these coordinates in your `MyMod/StreamingAssets/Data/Characters/BattleParameters.csv` which should originally look like this:
+
+```
+#! IncludeWeaponSound
+# This file define battle parameters of characters.
+# -----------------------------------------------
+# Id;AvatarSprite;ModelId;TranceModelId;TranceGlowingColor;MP_IDLE_NORMAL;MP_IDLE_DYING;MP_DAMAGE1;MP_DAMAGE2;MP_DISABLE;MP_GET_UP_DYING;MP_GET_UP_DISABLE;MP_DOWN_DYING;MP_DOWN_DISABLE;MP_IDLE_CMD;MP_NORMAL_TO_CMD;MP_DYING_TO_CMD;MP_IDLE_TO_DEF;MP_DEFENCE;MP_DEF_TO_IDLE;MP_COVER;MP_AVOID;MP_ESCAPE;MP_WIN;MP_WIN_LOOP;MP_SET;MP_RUN;MP_RUN_TO_ATTACK;MP_ATTACK;MP_BACK;MP_ATK_TO_NORMAL;MP_IDLE_TO_CHANT;MP_CHANT;MP_MAGIC;MP_STEP_FORWARD;MP_STEP_BACK;MP_ITEM1;MP_CMD_TO_NORMAL;MP_SPECIAL;AttackSequence;WeaponBone;ShadowData;StatusBones;StatusOffsetsY;StatusOffsetsZ;WeaponSounds
+# Int32;String;String;String;UInt8[];String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;Int32;UInt8;UInt8[];UInt8[];Int8[];Int8[];Int32[]
+# -----------------------------------------------
+19;face13;GEO_SUB_F0_SSB;GEO_SUB_F0_SSB;255, 160, 128;ANH_SUB_F0_SSB_BTL_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_RUN;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;116;14;16, 20, 140, 144, 0;3, 3, 3, 3, 3, 1;-12, 0, -8, -2, -8, -19;-1, -1, -8, -8, -5, 0;902, 63;# Custom battle parameters 19
+```
+
+What needs to be added is the `#! IncludeWeaponOffsets` field, `1, 1, 1;` at the end of the line (this is for the scaling of the weapon), then finally after the coordinates `-10.200000000, -10.600000000, 31.000000000; 285.076600000, 113.683500000, 244.101400000;` with the end result being:
+
+```
+#! IncludeWeaponSound
+# This file define battle parameters of characters.
+# -----------------------------------------------
+# Id;AvatarSprite;ModelId;TranceModelId;TranceGlowingColor;MP_IDLE_NORMAL;MP_IDLE_DYING;MP_DAMAGE1;MP_DAMAGE2;MP_DISABLE;MP_GET_UP_DYING;MP_GET_UP_DISABLE;MP_DOWN_DYING;MP_DOWN_DISABLE;MP_IDLE_CMD;MP_NORMAL_TO_CMD;MP_DYING_TO_CMD;MP_IDLE_TO_DEF;MP_DEFENCE;MP_DEF_TO_IDLE;MP_COVER;MP_AVOID;MP_ESCAPE;MP_WIN;MP_WIN_LOOP;MP_SET;MP_RUN;MP_RUN_TO_ATTACK;MP_ATTACK;MP_BACK;MP_ATK_TO_NORMAL;MP_IDLE_TO_CHANT;MP_CHANT;MP_MAGIC;MP_STEP_FORWARD;MP_STEP_BACK;MP_ITEM1;MP_CMD_TO_NORMAL;MP_SPECIAL;AttackSequence;WeaponBone;ShadowData;StatusBones;StatusOffsetsY;StatusOffsetsZ;WeaponSounds
+# Int32;String;String;String;UInt8[];String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;String;Int32;UInt8;UInt8[];UInt8[];Int8[];Int8[];Int32[]
+# -----------------------------------------------
+#! IncludeWeaponOffsets
+19;face13;GEO_SUB_F0_SSB;GEO_SUB_F0_SSB;255, 160, 128;ANH_SUB_F0_SSB_BTL_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_RUN;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;ANH_SUB_F0_SSB_IDLE;116;14;16, 20, 140, 144, 0;3, 3, 3, 3, 3, 1;-12, 0, -8, -2, -8, -19;-1, -1, -8, -8, -5, 0;902, 63;1, 1, 1;-10.200000000, -10.600000000, 31.000000000; 285.076600000, 113.683500000, 244.101400000;# Custom battle parameters 19
+```
+
+That should be it. Your character is now playable. 
+
+**IMPORTANT NOTE:** Because Hades Workshop does not have the option to put in weapon offsets yet, every time you use `Save Steam Mod` it will overwrite your `BattleParameters.csv`, so make sure to have the adjustments saved as a backup.
+
+# Resources
+
+*  Video from DV - [FF9 Modding - How to create a new character (Memoria/HW)](https://www.youtube.com/watch?v=37wAcss63xQ)
+*  [List of Models and Animations](https://github.com/Albeoris/Memoria/wiki/Database/ModelsAndAnimations.xls)
+*  My Public [GitLab Repo](https://gitlab.com/warpededge-game-projects/ffix-mod-stuff) (WarpedEdge) for anyone to grab files from
