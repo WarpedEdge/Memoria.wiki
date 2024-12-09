@@ -13,7 +13,7 @@ MyMod/
 ├── ModDescription.xml
 
 ```
-# Creating a Character
+# Creating the Character
 
 ## Hades Workshop Part 1
 First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Haagen` who will be imitating `Blank`. Launch HadesWorkshop and go to the `Party` -> `Stats` section
