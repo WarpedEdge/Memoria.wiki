@@ -39,6 +39,8 @@ Select the `Change Advanced Parameters` and you will see the setup Blank has, ha
 
 **Trance Color:** `255` `160` `128` <--- Uses RGB that you can make from https://encycolorpedia.com/ Color Space Conversions section
 
+**Attack Sequence:** 116 <--- Uses the ef116 folder for the given character (helpful especially for garnet Racket due to less animations on attack)
+
 **Attack Sounds:** `902` `63` <--- Replicates the sound for when Blank hits the target
 
 **Weapon Bone:** `14` <--- Where the weapon will be equipped to (later in Model Viewer section)
